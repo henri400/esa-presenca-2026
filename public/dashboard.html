@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESA Presenca 2026 - Painel</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>
+      <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#4B5D3A" stroke-width="1.8"/>
+        <circle cx="20" cy="20" r="13" fill="none" stroke="#4B5D3A" stroke-width="1.2"/>
+        <path d="M20 12 L23.5 20 L20 28 L16.5 20 Z" fill="#4B5D3A"/>
+      </svg>
+      ESA Presenca 2026
+    </h1>
+    <div class="usuario-area">
+      <span id="usuario-logado"></span>
+      <a href="recepcao.html" class="link-discreto" target="_blank">Tela de recepcao</a>
+      <button class="secundario" id="btn-logout">Sair</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="dashboard" class="tab-ativa">Dashboard</button>
+    <button data-tab="presenca">Confirmar presenca</button>
+    <button data-tab="importar">Importar CSV</button>
+    <button data-tab="exportar">Exportar</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="tab-conteudo">
+      <h2>Resumo geral</h2>
+      <div class="cards-grid">
+        <div class="card destaque">
+          <span class="card-label">Total inscritos</span>
+          <span class="card-valor" id="stat-total">0</span>
+        </div>
+        <div class="card presentes">
+          <span class="card-label">Presentes</span>
+          <span class="card-valor" id="stat-presentes">0</span>
+        </div>
+        <div class="card ausentes">
+          <span class="card-label">Ausentes</span>
+          <span class="card-valor" id="stat-ausentes">0</span>
+        </div>
+        <div class="card">
+          <span class="card-label">Homens</span>
+          <span class="card-valor" id="stat-homens">0</span>
+        </div>
+        <div class="card">
+          <span class="card-label">Mulheres</span>
+          <span class="card-valor" id="stat-mulheres">0</span>
+        </div>
+        <div class="card presentes">
+          <span class="card-label">Homens presentes</span>
+          <span class="card-valor" id="stat-homens-presentes">0</span>
+        </div>
+        <div class="card presentes">
+          <span class="card-label">Mulheres presentes</span>
+          <span class="card-valor" id="stat-mulheres-presentes">0</span>
+        </div>
+      </div>
+      <button class="secundario" id="btn-atualizar-dashboard">Atualizar</button>
+    </section>
+
+    <section id="tab-presenca" class="tab-conteudo escondido">
+      <h2>Buscar candidato</h2>
+      <form id="form-busca">
+        <input type="text" id="termo-busca" placeholder="Digite o CPF ou numero de inscricao" required>
+        <button type="submit">Buscar</button>
+      </form>
+      <p id="busca-erro" class="erro"></p>
+
+      <div id="resultado-candidato" class="candidato-card escondido">
+        <table>
+          <tr><th>Nome</th><td id="c-nome"></td></tr>
+          <tr><th>CPF</th><td id="c-cpf" class="mono"></td></tr>
+          <tr><th>Inscricao</th><td id="c-inscricao" class="mono"></td></tr>
+          <tr><th>Sexo</th><td id="c-sexo"></td></tr>
+          <tr><th>Area</th><td id="c-area"></td></tr>
+          <tr><th>Setor</th><td id="c-setor"></td></tr>
+        </table>
+        <div id="status-presenca"></div>
+        <button id="btn-confirmar-presenca">Confirmar presenca</button>
+      </div>
+    </section>
+
+    <section id="tab-importar" class="tab-conteudo escondido">
+      <h2>Importar candidatos via CSV</h2>
+      <p class="dica-csv">
+        O arquivo deve conter as colunas <code>nome, cpf, inscricao, sexo, area, setor</code>
+        (separadas por virgula ou ponto e virgula). Candidatos com CPF ja cadastrado sao atualizados automaticamente.
+      </p>
+      <form id="form-importar">
+        <input type="file" id="arquivo-csv" accept=".csv" required>
+        <button type="submit">Importar</button>
+      </form>
+      <div id="resultado-importacao"></div>
+    </section>
+
+    <section id="tab-exportar" class="tab-conteudo escondido">
+      <h2>Exportar lista de presenca</h2>
+      <div class="exportar-card">
+        <p>Baixe um CSV com todos os candidatos, seus dados e o status de presenca (presente/ausente e horario).</p>
+        <a class="botao-exportar" href="/api/export/csv" download>Baixar CSV</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

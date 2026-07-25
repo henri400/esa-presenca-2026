@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESA Presenca 2026 - Login</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <svg class="selo" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#4B5D3A" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="13" fill="none" stroke="#4B5D3A" stroke-width="1"/>
+        <path d="M20 12 L23.5 20 L20 28 L16.5 20 Z" fill="#4B5D3A"/>
+      </svg>
+      <h1 style="margin-top:14px;">ESA Presenca 2026</h1>
+      <p class="subtitle">Painel administrativo</p>
+      <form id="form-login">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+
+        <button type="submit">Entrar</button>
+        <p id="erro-login" class="erro"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

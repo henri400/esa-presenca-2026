@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESA Presenca 2026 - Recepcao</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>
+      <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#4B5D3A" stroke-width="1.8"/>
+        <circle cx="20" cy="20" r="13" fill="none" stroke="#4B5D3A" stroke-width="1.2"/>
+        <path d="M20 12 L23.5 20 L20 28 L16.5 20 Z" fill="#4B5D3A"/>
+      </svg>
+      Recepcao - ESA Presenca 2026
+    </h1>
+    <div class="usuario-area">
+      <span id="usuario-logado"></span>
+      <a href="dashboard.html" id="link-painel-admin" class="link-discreto" target="_blank">Painel admin</a>
+      <button class="secundario" id="btn-logout">Sair</button>
+    </div>
+  </header>
+
+  <main class="recepcao-main">
+    <form id="form-busca-recepcao" class="recepcao-busca">
+      <input type="text" id="termo-busca" placeholder="Digite o CPF ou numero de inscricao" autocomplete="off">
+      <button type="submit">Buscar</button>
+    </form>
+
+    <p id="busca-erro" class="erro recepcao-erro"></p>
+
+    <div id="resultado-candidato" class="recepcao-card escondido">
+      <p class="recepcao-setor" id="c-setor-label"></p>
+      <h2 id="c-nome"></h2>
+      <div class="recepcao-detalhe">
+        <span class="recepcao-chip mono" id="c-cpf"></span>
+        <span class="recepcao-chip mono" id="c-inscricao"></span>
+        <span class="recepcao-chip" id="c-sexo"></span>
+      </div>
+
+      <div id="status-presenca" class="recepcao-status"></div>
+
+      <button id="btn-confirmar-presenca" class="recepcao-botao-confirmar">Confirmar presenca</button>
+      <button id="btn-novo" class="secundario recepcao-botao-novo">Buscar proximo candidato</button>
+    </div>
+  </main>
+
+  <script src="js/recepcao.js"></script>
+</body>
+</html>

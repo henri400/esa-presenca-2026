@@ -1,0 +1,560 @@
+/*
+  ESA Presenca 2026 - sistema de tokens visuais
+  Paleta: grafite (texto/estrutura) + verde-oliva (acao/identidade)
+  Tipografia: serifada em titulos (tom institucional), sans em UI, mono em CPF/inscricao
+  Sem fontes externas: carregamento instantaneo.
+*/
+
+:root {
+  --oliva-600: #4B5D3A;
+  --oliva-700: #3A4A2C;
+  --oliva-100: #E7ECE2;
+
+  --grafite-900: #1F2320;
+  --grafite-600: #565F52;
+  --grafite-400: #8B948A;
+
+  --bg-pagina: #F6F6F2;
+  --superficie: #FFFFFF;
+  --borda: #DEDFD7;
+  --borda-forte: #C7CABF;
+
+  --sucesso: #2F7D4F;
+  --sucesso-bg: #EAF3EC;
+  --perigo: #B23A2E;
+  --perigo-bg: #FBEDEC;
+
+  --raio: 10px;
+  --raio-card: 14px;
+
+  --fonte-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --fonte-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-ui);
+  background: var(--bg-pagina);
+  color: var(--grafite-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  margin: 0;
+  color: var(--grafite-900);
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+  font-size: 0.95em;
+  letter-spacing: -0.01em;
+}
+
+input, select, button {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input[type="text"], input[type="password"], input[type="file"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  margin: 6px 0 16px;
+  background: var(--superficie);
+  color: var(--grafite-900);
+  transition: border-color 0.15s ease;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+  outline: none;
+  border-color: var(--oliva-600);
+  box-shadow: 0 0 0 3px var(--oliva-100);
+}
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--grafite-600);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--raio);
+  padding: 11px 20px;
+  background: var(--oliva-600);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:hover {
+  background: var(--oliva-700);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.secundario {
+  background: transparent;
+  color: var(--grafite-900);
+  border: 1px solid var(--borda-forte);
+}
+
+button.secundario:hover {
+  background: var(--oliva-100);
+  border-color: var(--oliva-600);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.erro {
+  color: var(--perigo);
+  font-size: 13px;
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+.sucesso {
+  color: var(--sucesso);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.escondido {
+  display: none !important;
+}
+
+/* Marca / selo */
+.selo {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Login */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.login-card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: 40px 32px 32px;
+  width: 100%;
+  max-width: 360px;
+  border-top: 3px solid var(--oliva-600);
+}
+
+.login-card h1 {
+  font-size: 21px;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.login-card .subtitle {
+  text-align: center;
+  color: var(--grafite-600);
+  font-size: 13px;
+  margin: 0 0 28px;
+}
+
+.login-card button {
+  width: 100%;
+}
+
+/* Dashboard layout */
+header.topo {
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+  border-top: 3px solid var(--oliva-600);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+header.topo h1 {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.usuario-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--grafite-600);
+}
+
+nav.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+  overflow-x: auto;
+}
+
+nav.tabs button {
+  background: transparent;
+  color: var(--grafite-600);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 13px 16px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+nav.tabs button:hover {
+  background: transparent;
+  color: var(--grafite-900);
+}
+
+nav.tabs button.tab-ativa {
+  color: var(--oliva-600);
+  border-bottom-color: var(--oliva-600);
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.tab-conteudo h2 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  font-family: var(--fonte-ui);
+  font-weight: 700;
+  color: var(--grafite-600);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Dashboard cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-label {
+  font-size: 12px;
+  color: var(--grafite-600);
+  font-weight: 600;
+}
+
+.card-valor {
+  font-family: var(--fonte-display);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.card.destaque { border-top: 3px solid var(--oliva-600); }
+.card.presentes .card-valor { color: var(--sucesso); }
+.card.ausentes .card-valor { color: var(--perigo); }
+
+/* Busca / presenca */
+#form-busca {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+#form-busca input {
+  margin: 6px 0;
+}
+
+.candidato-card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: 22px 24px;
+  margin-top: 16px;
+  max-width: 480px;
+}
+
+.candidato-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+}
+
+.candidato-card th {
+  text-align: left;
+  color: var(--grafite-600);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 7px 12px 7px 0;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.candidato-card td {
+  padding: 7px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--bg-pagina);
+}
+
+#status-presenca {
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: var(--raio);
+}
+
+#status-presenca.status-ausente {
+  background: var(--perigo-bg);
+  color: var(--perigo);
+}
+
+#status-presenca.status-presente {
+  background: var(--sucesso-bg);
+  color: var(--sucesso);
+}
+
+/* Importacao */
+#form-importar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#form-importar input[type="file"] {
+  flex: 1;
+  min-width: 220px;
+}
+
+.dica-csv {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--grafite-600);
+  margin-bottom: 16px;
+}
+
+.dica-csv code {
+  font-family: var(--fonte-mono);
+  background: var(--bg-pagina);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--grafite-900);
+}
+
+#resultado-importacao {
+  margin-top: 16px;
+}
+
+.relatorio-importacao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px 18px;
+}
+
+.relatorio-importacao ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--perigo);
+  font-size: 13px;
+}
+
+/* Exportacao */
+.exportar-card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: 28px;
+  max-width: 420px;
+}
+
+.exportar-card p {
+  color: var(--grafite-600);
+  font-size: 14px;
+}
+
+a.botao-exportar {
+  display: inline-block;
+  background: var(--oliva-600);
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: var(--raio);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+a.botao-exportar:hover {
+  background: var(--oliva-700);
+}
+
+/* Link discreto (atalhos no cabecalho) */
+.link-discreto {
+  font-size: 13px;
+  color: var(--grafite-600);
+  text-decoration: none;
+  border-bottom: 1px solid var(--borda-forte);
+  padding-bottom: 1px;
+}
+
+.link-discreto:hover {
+  color: var(--oliva-600);
+  border-color: var(--oliva-600);
+}
+
+/* Tela de recepcao */
+.recepcao-main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.recepcao-busca {
+  display: flex;
+  gap: 8px;
+}
+
+.recepcao-busca input {
+  flex: 1;
+  font-size: 19px;
+  padding: 16px;
+  text-align: center;
+  margin: 0;
+  font-family: var(--fonte-mono);
+}
+
+.recepcao-busca button {
+  font-size: 15px;
+  padding: 0 26px;
+}
+
+.recepcao-erro {
+  font-size: 14px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.recepcao-card {
+  margin-top: 32px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.recepcao-setor {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oliva-600);
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.recepcao-card h2 {
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.recepcao-detalhe {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 22px;
+}
+
+.recepcao-chip {
+  font-size: 13px;
+  color: var(--grafite-600);
+  background: var(--bg-pagina);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.recepcao-status {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: var(--raio);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.recepcao-status.status-presente {
+  background: var(--sucesso-bg);
+  color: var(--sucesso);
+}
+
+.recepcao-status.status-ausente {
+  background: var(--perigo-bg);
+  color: var(--perigo);
+}
+
+.recepcao-botao-confirmar {
+  width: 100%;
+  font-size: 17px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+.recepcao-botao-novo {
+  width: 100%;
+  font-size: 14px;
+  padding: 12px;
+}
+
+@media (max-width: 480px) {
+  .recepcao-busca {
+    flex-direction: column;
+  }
+  header.topo {
+    flex-wrap: wrap;
+  }
+}

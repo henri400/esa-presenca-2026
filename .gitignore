@@ -1,0 +1,7 @@
+node_modules/
+database/esa.db
+database/esa.db-journal
+database/esa.db-wal
+database/esa.db-shm
+uploads/*
+!uploads/.gitkeep
